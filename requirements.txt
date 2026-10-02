@@ -4,6 +4,8 @@ pandas>=2.0
 pyarrow>=14.0          # parquet cache for data/
 tushare>=1.4
 matplotlib>=3.8        # figures (make_figures.py, planned)
+tabulate>=0.9
+pytest>=8.0
 
 # Track A execution proxy is implemented without hftbacktest.
 # Install hftbacktest only when replaying real L2 snapshots.

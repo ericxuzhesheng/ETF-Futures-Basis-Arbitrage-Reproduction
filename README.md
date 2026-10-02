@@ -1,3 +1,25 @@
+## 2026-10-02：固定数量、逐合约账本补充
+
+[新实验及完整对账](results/accounting_audit/report.md)覆盖 2025-01-02 至 2026-09-30，每品种 424 个交易日、25 份真实合约。信号在当日收盘形成，下一交易日收盘执行；开仓后固定两腿数量，持有同一合约，退出后再选合约。实际到期日来自 `fut_basic`，退出安排考虑节假日跨越，不拼接主力合约价格。
+
+ETF 复权腿包含分红，信号股息率不再另计盈亏。对四品种分别比较禁止/允许 ETF 做空、0/6% 资金年成本；做空情景另计 6% 融券年成本，均按自然日计费。这些是透明假设，并非实际券源与券商报价。每次两腿各用 1 单位开仓名义本金、不复投；下表为全期间盈亏除以 1.12 初始展示资金，**不是年化收益**。
+
+| 禁止 ETF 做空 | 0% 资金年成本 | 6% 资金年成本 |
+|---|---:|---:|
+| IH + 50ETF | 1.02% | -3.31% |
+| IF + 300ETF | 0.01% | -1.76% |
+| IC + 500ETF | -1.04% | -1.42% |
+| IM + 1000ETF | -0.93% | -1.37% |
+
+逐日恒等式 `净盈亏 = 毛盈亏 − 成交费 − 资金费 − 融券费` 与累计权益已核对。12% 保证金只是资金展示假设；尚未模拟整数手、逐日追保、真实券源与冲击容量。正文连续主力/锁定 carry、旧逐合约日收益相减结果保留为历史口径，不与本账本混用。
+
+```bash
+python track0_empirical/run_accounting_audit.py --offline
+# 首次取数去掉 --offline，并设置 TUSHARE_TOKEN
+```
+
+English: the supplement records fixed entry quantities, delayed execution, actual contract expiry, holiday-aware exits, adjusted-ETF dividends, calendar-day funding/borrow costs and explicit transaction costs. Inputs are frozen in `data/accounting_20250101_20260930/`. Real L2 replay and Hummingbot deployment still require their own data/runtime; this update does not claim a live execution validation.
+
 <p align="center">
   <a href="#简体中文">
     <img src="https://img.shields.io/badge/LANGUAGE-中文-E74C3C?style=for-the-badge&labelColor=4B4B4B" alt="Language Chinese" />

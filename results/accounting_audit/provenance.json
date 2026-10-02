@@ -1,0 +1,54 @@
+{
+  "requested_start": "20250101",
+  "requested_end": "20260930",
+  "inputs": [
+    {
+      "pair": "IH+50ETF",
+      "start": "2025-01-02",
+      "end": "2026-09-30",
+      "dates": 424,
+      "contracts": 25,
+      "futures_rows": 1696
+    },
+    {
+      "pair": "IF+300ETF",
+      "start": "2025-01-02",
+      "end": "2026-09-30",
+      "dates": 424,
+      "contracts": 25,
+      "futures_rows": 1696
+    },
+    {
+      "pair": "IC+500ETF",
+      "start": "2025-01-02",
+      "end": "2026-09-30",
+      "dates": 424,
+      "contracts": 25,
+      "futures_rows": 1696
+    },
+    {
+      "pair": "IM+1000ETF",
+      "start": "2025-01-02",
+      "end": "2026-09-30",
+      "dates": 424,
+      "contracts": 25,
+      "futures_rows": 1696
+    }
+  ],
+  "base_settings": {
+    "allow_short": false,
+    "entry_rate": 0.03,
+    "exit_rate": -0.005,
+    "min_entry_dte": 25,
+    "exit_dte": 3,
+    "etf_fee": 0.0005,
+    "futures_fee": 0.00015,
+    "combined_slippage": 0.0003,
+    "funding_rate": 0.06,
+    "borrow_rate": 0.06,
+    "margin_rate": 0.12
+  },
+  "input_directory": "data/accounting_20250101_20260930",
+  "source": "Tushare index_daily/fund_daily/fund_adj/fut_daily/fut_basic",
+  "contract_calendar": "fut_basic delist_date; next-session exit scheduled across holidays; base dates serve as the known session calendar"
+}
